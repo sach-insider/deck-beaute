@@ -1,0 +1,719 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Insider One × Beauté</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : un deck qui se lit en scrollant. Chaque chapitre de l'agenda est une bande ; la plateforme est une bande sombre cliquable ; les preuves sont des chiffres d'abord. */
+:root {
+  --paper:#f3eee9; --paper-2:#ebe4dd; --card:#fffdfb; --ink:#1d1a22; --mut:#675f69; --line:#ddd3cb;
+  --acc:#e84a27; --acc-ink:#c23a1a; --acc-soft:#fbe3da;
+  --night:#1c1520; --night-2:#2a2030; --night-3:#33273a; --night-line:#4a3c4f; --night-fg:#f7f2f5; --night-mut:#b9aab7;
+  --display:"Rubik","Inter","Helvetica Neue",Arial,sans-serif; --sans:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; background:var(--paper); }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:30; background:var(--paper); }
+button { font:inherit; color:inherit; }
+.in { max-width:1180px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block:84px; }
+.band.alt { background:var(--paper-2); }
+.band.dark { background:var(--night); color:var(--night-fg); }
+h1, h2, h3 { font-family:var(--display); font-weight:500; letter-spacing:-.01em; margin:0; text-wrap:balance; }
+h2 { font-size:clamp(28px,3.6vw,42px); color:var(--acc); line-height:1.12; }
+.dark h2 { color:var(--night-fg); }
+.lead { color:var(--mut); max-width:62ch; margin:14px 0 0; font-size:17px; }
+.dark .lead { color:var(--night-mut); }
+.kick { font:600 12px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--acc); display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+.kick b { font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); } .dark .kick b { color:var(--night-fg); }
+/* barre d'agenda */
+.top { position:sticky; top:env(safe-area-inset-top, 0px); z-index:20; background:rgba(243,238,233,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+.top .in { display:flex; align-items:center; gap:22px; height:60px; }
+.brand { font:600 15px var(--display); white-space:nowrap; display:flex; align-items:center; gap:8px; }
+.brand i { width:14px; height:14px; border-radius:4px; background:var(--acc); display:inline-block; }
+.agenda { display:flex; gap:4px; margin-left:auto; overflow-x:auto; scrollbar-width:none; }
+.agenda::-webkit-scrollbar { display:none; }
+.agenda a { text-decoration:none; color:var(--mut); font-size:13.5px; padding:8px 12px; border-radius:999px; white-space:nowrap; display:flex; gap:7px; align-items:center; }
+.agenda a span { font-variant-numeric:tabular-nums; font-weight:600; color:var(--acc); }
+.agenda a.on { background:var(--ink); color:var(--paper); } .agenda a.on span { color:#ff8b6b; }
+.agenda a:hover:not(.on) { background:var(--paper-2); color:var(--ink); }
+a:focus-visible, button:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+/* accueil */
+.hero { padding-block:72px 56px; }
+.hero h1 { font-size:clamp(36px,5.6vw,68px); line-height:1.04; max-width:15ch; }
+.hero h1 em { font-style:normal; color:var(--acc); }
+.hero .lead { font-size:18px; }
+.facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:44px; }
+.facts div { background:var(--card); padding:20px 22px; }
+.facts b { display:block; font:500 clamp(28px,3.4vw,40px) var(--display); color:var(--acc); font-variant-numeric:tabular-nums; }
+.facts span { color:var(--mut); font-size:14px; }
+.trust { display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; margin-top:26px; color:var(--mut); font-size:13px; }
+.trust strong { color:var(--ink); font-weight:600; letter-spacing:.06em; font-size:12.5px; }
+.trust .sep { width:1px; height:16px; background:var(--line); }
+.trust .cert { border:1px solid var(--line); border-radius:6px; padding:4px 9px; background:var(--card); font-size:12px; color:var(--ink); }
+.trust .pgrp { display:flex; flex-wrap:wrap; align-items:center; gap:10px; width:100%; } .trust .pgrp strong { margin-right:8px; }
+.trust .plg { display:inline-flex; align-items:center; gap:7px; padding:5px 11px; } .trust .plg svg { width:16px; height:16px; flex:none; } .trust .plg b { font-weight:600; font-size:12.5px; letter-spacing:-.01em; }
+.marq { margin-top:52px; border-block:1px solid var(--line); overflow:hidden; padding-block:18px; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.marq .row { display:flex; gap:64px; align-items:center; width:max-content; animation:slide 60s linear infinite; }
+.marq img { height:30px; width:auto; flex:none; filter:grayscale(1) contrast(.9); opacity:.62; } .marq img.tall { height:42px; }
+.marq span { font:500 15px var(--sans); letter-spacing:.22em; text-transform:uppercase; color:#4c4450; white-space:nowrap; }
+@keyframes slide { to { transform:translateX(-50%); } }
+/* besoins */
+.needs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:36px; }
+.need { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+.need b { display:block; font:500 34px var(--display); color:var(--acc); line-height:1; }
+.need h3 { font-size:18px; margin:14px 0 8px; } .need p { margin:0; color:var(--mut); font-size:14.5px; }
+.pl { display:inline-flex; align-items:center; gap:8px; background:var(--acc); color:#fff; border:0; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600; cursor:pointer; }
+.pl::before { content:""; border-left:8px solid #fff; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+/* plateforme (bande sombre) */
+.pf-q { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:32px; align-items:end; }
+.pf-q blockquote { margin:0; font:400 19px/1.45 var(--display); color:var(--night-fg); border-left:3px solid var(--acc); padding-left:18px; }
+.board { position:relative; margin-top:36px; display:flex; flex-direction:column; gap:46px; }
+.dbox { background:var(--night-2); border:1px solid var(--night-line); border-radius:14px; }
+.mod { position:relative; cursor:pointer; background:var(--night-3); color:var(--night-fg); border:1.5px solid var(--acc); border-radius:10px; padding:12px 10px; min-height:62px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:14.5px; font-weight:500; line-height:1.2; transition:background .18s, transform .18s, box-shadow .18s; }
+.mod:hover { background:#3d2e41; box-shadow:0 0 0 4px rgba(232,74,39,.18); transform:translateY(-2px); }
+.play { position:absolute; top:-9px; right:-9px; width:23px; height:23px; border-radius:50%; background:var(--acc); display:grid; place-items:center; box-shadow:0 0 0 3px var(--night); }
+.play::before { content:""; margin-left:2px; border-left:8px solid #fff; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+.agentic { display:grid; grid-template-columns:190px minmax(0,1fr); gap:20px; align-items:center; padding:20px 22px; }
+.agentic .lab b { display:flex; gap:8px; font:600 21px var(--display); } .agentic .lab b span { color:var(--acc); } .agentic .lab small { color:var(--night-mut); font-size:13px; }
+.agents { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.agrp { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,1fr); gap:22px; min-width:0; }
+.ag-g { min-width:0; } .ag-g.ext { border-left:1px dashed #5c4c61; padding-left:22px; }
+.ag-h { font:600 11.5px var(--sans); letter-spacing:.1em; text-transform:uppercase; color:#e6dde4; margin-bottom:12px; }
+.ag-h small { display:block; margin-top:3px; font-size:12.5px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--night-mut); }
+.agents.a3 { grid-template-columns:repeat(3,minmax(0,1fr)); } .agents.a1 { grid-template-columns:minmax(0,1fr); }
+.flow { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:2; }
+.flow .l { fill:none; stroke:var(--acc); stroke-width:2; stroke-linecap:round; stroke-dasharray:var(--len); stroke-dashoffset:var(--len); }
+.flow .h { fill:var(--acc); opacity:0; }
+.flow.on .l { stroke-dashoffset:0; transition:stroke-dashoffset .75s var(--ease) var(--d,0ms); }
+.flow.on .h { opacity:1; transition:opacity .25s ease calc(var(--d,0ms) + 600ms); }
+.flow .dot { fill:#ffb59f; opacity:0; } .flow.on .dot { opacity:.95; transition:opacity .3s ease calc(var(--d,0ms) + 900ms); }
+.main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.35fr); gap:52px; }
+.zone { position:relative; cursor:pointer; text-align:left; color:var(--night-fg); display:block; width:100%; transition:box-shadow .18s, border-color .18s, background .18s; }
+.zone:hover { border-color:var(--acc); box-shadow:0 0 0 4px rgba(232,74,39,.18); background:#30243a; }
+.zone .play { top:-10px; right:-10px; }
+.ing { padding:20px; display:flex; flex-direction:column; gap:12px; }
+.ing h3, .eng h3 { font:600 17px var(--sans); }
+.plogos { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:12px; border-top:1px solid var(--night-line); }
+.plogos span { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#e6dde4; background:var(--night-3); border-radius:6px; padding:4px 7px; }
+.plogos svg { width:13px; height:13px; fill:currentColor; flex:none; }
+.ing ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; color:#e6dde4; font-size:14px; }
+.mid { display:flex; flex-direction:column; gap:22px; min-width:0; }
+.prof { padding:20px; border:1.5px solid var(--acc); }
+.prof h3 { font:500 19px var(--display); text-align:center; margin-bottom:14px; }
+.chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.chips span { border:1px solid #5c4c61; border-radius:7px; padding:6px 6px; text-align:center; font-size:13px; color:#e6dde4; }
+.lk { padding:22px; font:500 17px var(--display); }
+.eng { padding:18px; display:flex; flex-direction:column; gap:10px; }
+.eng .sub { font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--night-mut); }
+.t4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.t4 .mod { min-height:54px; font-size:13px; padding:8px 4px; border-radius:7px; }
+.t4.t3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.t4 .mod.static { cursor:default; border-style:dashed; }
+.t4 .mod.static:hover { transform:none; box-shadow:none; }
+.pf-foot { margin-top:18px; color:var(--night-mut); font-size:13px; display:flex; gap:10px; align-items:center; }
+.pf-foot i { width:0; height:0; border-left:9px solid var(--acc); border-top:6px solid transparent; border-bottom:6px solid transparent; flex:0 0 auto; }
+/* cas d'usage */
+.uc { display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; margin-top:36px; align-items:start; }
+.uc { display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; margin-top:36px; align-items:start; }
+.tabs { display:flex; flex-direction:column; gap:8px; }
+.tab { text-align:left; cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:3px; }
+.tab b { font:500 16px var(--display); } .tab span { color:var(--mut); font-size:13px; }
+.tab[aria-selected="true"] { background:var(--ink); border-color:var(--ink); color:var(--paper); } .tab[aria-selected="true"] span { color:#cfc6cc; }
+.pane { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:28px; }
+.pane h3 { font-size:24px; } .pane .why { color:var(--mut); margin:8px 0 18px; }
+.goals { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.goals span { background:var(--acc-soft); color:var(--acc-ink); font-size:12.5px; font-weight:600; border-radius:999px; padding:5px 11px; }
+.recipe { border:1px dashed #cdbfb5; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; font-size:14px; }
+.recipe .r { display:grid; grid-template-columns:120px minmax(0,1fr); gap:10px; }
+.recipe .r em { font-style:normal; color:var(--mut); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; padding-top:2px; }
+.recipe .ai { background:#f6f0ff; border-radius:8px; padding:9px 11px; color:#4b2a91; font-size:13.5px; }
+.recipe .ai b { display:block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:3px; }
+.wa-list { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:14.5px; } .wa-list b { font-weight:600; }
+.phone { background:#ece5dd; border-radius:22px; border:6px solid #241f25; padding:14px 12px; min-height:300px; display:flex; flex-direction:column; gap:10px; align-self:start; }
+.phone .who { font:600 12px var(--sans); color:#3d3540; display:flex; gap:8px; align-items:center; } .phone .who i { width:26px; height:26px; border-radius:50%; background:#fff; display:grid; place-items:center; font-style:normal; font:600 10px var(--display); color:#2b2320; }
+.bub { background:#fff; border-radius:12px 12px 12px 4px; padding:10px 12px; font-size:13.5px; line-height:1.45; box-shadow:0 1px 1px rgba(0,0,0,.06); }
+.bub small { display:block; color:#8a7f87; font-size:11px; margin-top:6px; text-align:right; }
+.btns { display:flex; gap:8px; } .btns span { flex:1; background:#fff; border-radius:10px; text-align:center; font-size:12.5px; color:#1a73e8; padding:8px; }
+.pane .pl { margin-top:18px; }
+/* références */
+.wall { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; margin-top:36px; }
+.wm { border:0; border-radius:0; background:var(--card); min-height:104px; display:flex; align-items:center; justify-content:center; text-align:center; padding:12px; font:500 15px var(--sans); letter-spacing:.2em; text-transform:uppercase; color:#3a333c; transition:background .2s, color .2s; }
+.wm.has { cursor:pointer; position:relative; } .wm.has::after { content:"●"; position:absolute; top:10px; right:12px; color:var(--acc); font-size:9px; }
+.wm img { max-height:42px; max-width:64%; width:auto; height:auto; object-fit:contain; display:block; } .wm img.tall { max-height:58px; }
+.wm.has:hover, .wm.sel { background:#fff; box-shadow:inset 0 0 0 2px var(--acc); }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:16px; }
+.st { background:var(--night); color:var(--night-fg); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:8px; transition:box-shadow .25s, transform .25s; border:2px solid transparent; }
+.st.sel { border-color:var(--acc); transform:translateY(-3px); box-shadow:0 16px 30px rgba(30,20,30,.25); }
+.st .b { border-bottom:1px solid #4a3c4f; padding-bottom:12px; min-height:48px; display:flex; align-items:center; } .st .b img { height:24px; width:auto; max-width:72%; display:block; } .st .b img.tall { height:34px; }
+.st .n { font:500 44px var(--display); color:#ff7d5c; line-height:1; margin-top:6px; font-variant-numeric:tabular-nums; }
+.st p { margin:0; color:var(--night-mut); font-size:14px; }
+.legend { margin-top:14px; color:var(--mut); font-size:12.5px; display:flex; gap:8px; align-items:center; } .legend i { color:var(--acc); font-style:normal; font-size:9px; }
+/* Marionnaud */
+.story { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; margin-top:32px; align-items:start; }
+.story blockquote { margin:0 0 22px; font:400 24px/1.35 var(--display); border-left:3px solid var(--acc); padding-left:18px; }
+.story h3 { font-size:18px; margin-bottom:8px; } .story p { color:var(--mut); margin:0 0 14px; }
+.chan { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+.chan button { cursor:pointer; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 14px; font-size:13.5px; }
+.chan button[aria-pressed="true"] { background:var(--acc); border-color:var(--acc); color:#fff; }
+.big { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; }
+.big .n { font:500 clamp(56px,8vw,96px) var(--display); color:var(--acc); line-height:1; font-variant-numeric:tabular-nums; }
+.big .l { font-size:16px; margin-top:8px; } .big .u { color:var(--mut); font-size:14px; margin-top:14px; border-top:1px solid var(--line); padding-top:14px; }
+.small { color:var(--mut); font-size:12.5px; margin-top:12px; }
+.spot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:40px; }
+.sp { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:18px 22px; align-items:center; }
+.sp .bd { grid-column:1 / -1; display:flex; align-items:center; gap:16px; flex-wrap:wrap; font:600 12.5px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--mut); } .sp .bd img { height:30px; width:auto; display:block; } .sp .bd img.tall { height:46px; }
+.sp .n { font:500 46px var(--display); color:var(--acc); line-height:1; font-variant-numeric:tabular-nums; }
+.sp .n small { display:block; font:500 12.5px var(--sans); color:var(--mut); letter-spacing:0; margin-top:6px; }
+.sp p { margin:0; color:var(--mut); font-size:14.5px; }
+.mlogo { height:36px; width:auto; display:block; margin-bottom:20px; }
+/* accompagnement */
+.plan { margin-top:36px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; position:relative; }
+.plan::before { content:""; position:absolute; left:0; right:0; top:22px; height:2px; background:linear-gradient(90deg,var(--acc),#f3a48e); }
+.ph { position:relative; padding:0 18px 0 0; }
+.ph .dot { width:46px; height:46px; border-radius:50%; background:var(--paper-2); border:2px solid var(--acc); display:grid; place-items:center; font:600 14px var(--display); color:var(--acc); position:relative; z-index:1; }
+.ph:last-child .dot { background:var(--acc); color:#fff; }
+.ph .dot + h3 { margin-top:16px; }
+.ph .m { font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); margin:14px 0 4px; }
+.ph h3 { font-size:19px; margin-bottom:8px; } .ph ul { margin:0; padding-left:18px; color:var(--mut); font-size:14px; display:flex; flex-direction:column; gap:6px; }
+.team { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:40px; }
+.tm { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+.tm { display:flex; flex-direction:column; }
+.tmh { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.tmh h3 { font-size:18px; } .tmh span { font:600 11.5px var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--acc); }
+.tm .hint { margin:4px 0 14px; color:var(--mut); font-size:13.5px; }
+.tm .roles { display:flex; flex-wrap:wrap; gap:8px; }
+.tm .roles button { cursor:pointer; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13.5px; background:var(--paper); color:var(--ink); transition:border-color .2s, background .2s; }
+.tm .roles button:hover { border-color:var(--acc); }
+.tm .roles button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.role { margin-top:18px; border-top:1px solid var(--line); padding-top:18px; flex:1; }
+.role h4 { margin:0; font:500 19px var(--display); }
+.role .one { margin:6px 0 12px; font-size:15px; color:var(--acc-ink); }
+.role ul { margin:0; padding-left:18px; color:var(--mut); font-size:14.5px; display:flex; flex-direction:column; gap:6px; }
+@keyframes roleIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.role.swap { animation:roleIn .45s cubic-bezier(.2,.75,.15,1); }
+.oc { margin-top:16px; background:var(--night); color:var(--night-fg); border-radius:16px; padding:22px 24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:center; }
+.oc p { margin:6px 0 0; color:var(--night-mut); font-size:14.5px; }
+.bar { height:10px; border-radius:6px; background:var(--night-3); overflow:hidden; } .bar i { display:block; height:100%; width:68%; background:linear-gradient(90deg,var(--acc),#ff9a7a); border-radius:6px; }
+.bar-l { display:flex; justify-content:space-between; font-size:12px; color:var(--night-mut); margin-top:8px; }
+/* étapes */
+.steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:36px; }
+.sx { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+.sx .ic { width:38px; height:38px; border-radius:10px; background:var(--acc-soft); color:var(--acc-ink); display:grid; place-items:center; font:600 15px var(--display); }
+.sx h3 { font-size:19px; } .sx p { margin:0; color:var(--mut); font-size:14.5px; }
+.sx ul { margin:0; padding-left:18px; color:var(--mut); font-size:14px; display:flex; flex-direction:column; gap:4px; }
+footer { padding-block:28px 40px; color:var(--mut); font-size:12.5px; }
+/* mouvement : chaque élément entre quand il arrive à l'écran, en cascade (fondu + glissement, titres masqués, mot souligné, traits qui se dessinent) */
+:root { --ease:cubic-bezier(.2,.75,.15,1); }
+@keyframes rvUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+@keyframes rvL { from { opacity:0; transform:translateX(-44px); } to { opacity:1; transform:none; } }
+@keyframes rvR { from { opacity:0; transform:translateX(44px); } to { opacity:1; transform:none; } }
+@keyframes rvSc { from { opacity:0; transform:scale(.9); } to { opacity:1; transform:none; } }
+@keyframes mlUp { from { transform:translateY(108%); } to { transform:none; } }
+.js .rv:not(.on) { opacity:0; }
+.rv.on { animation:rvUp .9s var(--ease) var(--d,0ms) backwards; }
+.rv.vl.on { animation-name:rvL; } .rv.vr.on { animation-name:rvR; } .rv.vs.on { animation-name:rvSc; }
+.ml { overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
+.ml > .mi { display:block; }
+.js .ml:not(.on) > .mi { transform:translateY(108%); }
+.ml.on > .mi { animation:mlUp 1.1s var(--ease) var(--d,0ms) backwards; }
+h1 em { position:relative; }
+h1 em::after { content:""; position:absolute; left:.02em; right:.06em; bottom:.04em; height:.06em; border-radius:9px; background:currentColor; opacity:.45; transform:scaleX(0); transform-origin:left; transition:transform .9s var(--ease) .8s; }
+.ml.on em::after { transform:none; }
+.plan::before { transform-origin:left; transition:transform 1.6s var(--ease) .25s; }
+.js .plan:not(.on)::before { transform:scaleX(0); }
+.bar i { transform-origin:left; transition:transform 1.6s var(--ease) .4s; }
+.js .oc:not(.on) .bar i { transform:scaleX(0); }
+@media (prefers-reduced-motion:reduce) { .js .rv:not(.on) { opacity:1; } .js .ml:not(.on) > .mi, .js .plan:not(.on)::before, .js .oc:not(.on) .bar i, h1 em::after { transform:none; } }
+/* lecteur vidéo */
+.veil { position:fixed; inset:0; background:rgba(14,9,15,.8); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:50; display:grid; place-items:center;
+  padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y:auto; }
+.dlg { width:min(1180px,100%); background:var(--night-2); color:var(--night-fg); border:1px solid #5c4c61; border-radius:18px; box-shadow:0 40px 90px rgba(0,0,0,.55); display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:28px; padding:28px; position:relative; animation:pop .28s ease-out; }
+@keyframes pop { from { opacity:0; transform:translateY(14px) scale(.985); } to { opacity:1; transform:none; } }
+.dlg.portrait { grid-template-columns:minmax(0,1fr) auto; width:min(980px,100%); }
+.x { position:absolute; top:16px; right:16px; width:38px; height:38px; border-radius:10px; border:1px solid #5c4c61; background:var(--night-3); color:var(--night-fg); cursor:pointer; display:grid; place-items:center; z-index:2; }
+.x:hover { border-color:var(--acc); }
+.txt { display:flex; flex-direction:column; gap:18px; min-width:0; }
+.txt .kick { margin:0; } .txt h3 { font-size:clamp(20px,2.2vw,25px); line-height:1.25; padding-right:40px; margin-top:6px; }
+.pts { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+.pts li { display:grid; grid-template-columns:32px 1fr; gap:6px; } .pts .n { color:var(--acc); font:500 18px var(--display); }
+.pts b { display:block; font-size:15px; } .pts span { display:block; color:var(--night-mut); font-size:13.5px; margin-top:2px; }
+.scr { background:#150e17; border-radius:12px; overflow:hidden; border:1px solid var(--night-line); align-self:center; justify-self:center; max-width:100%; }
+.scr video { display:block; width:100%; height:100%; object-fit:contain; background:#150e17; }
+.dlg:not(.portrait) .scr { width:100%; } .dlg.portrait .scr { height:min(70vh,620px); margin-top:30px; }
+.vfoot { grid-column:1 / -1; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-top:1px solid var(--night-line); padding-top:14px; margin-top:-6px; color:#8d7e8b; font-size:12.5px; }
+/* contact */
+.ct { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; }
+.ct-why { list-style:none; margin:30px 0 0; padding:0; display:flex; flex-direction:column; gap:18px; }
+.ct-why li { display:grid; grid-template-columns:40px minmax(0,1fr); gap:12px; align-items:start; }
+.ct-why .ic { width:40px; height:40px; border-radius:11px; background:var(--acc-soft); color:var(--acc-ink); display:grid; place-items:center; font:600 15px var(--display); }
+.ct-why b { display:block; font-size:15.5px; } .ct-why span { color:var(--mut); font-size:14.5px; }
+.bk { display:flex; flex-direction:column; gap:22px; background:var(--night); color:var(--night-fg); border-radius:20px; padding:34px; box-shadow:0 24px 50px -30px rgba(30,15,30,.55); }
+@media (max-width:560px) { .bk { padding:24px 20px; } }
+.bk-k { font:600 11.5px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#ff8b6b; }
+.bk h3 { font-size:clamp(22px,2.4vw,28px); line-height:1.25; margin-top:8px; } .bk p { margin:8px 0 0; color:var(--night-mut); font-size:14.5px; }
+.bkb { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; background:var(--acc); color:#fff; text-decoration:none; border-radius:999px; padding:13px 22px; font-weight:600; font-size:15px; }
+.bkb:hover { background:#ff5e3a; }
+@media (max-width:1020px) { .ct { grid-template-columns:minmax(0,1fr); gap:32px; } }
+@media (max-width:1020px) {
+  .needs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .agentic { grid-template-columns:minmax(0,1fr); } .main { grid-template-columns:minmax(0,1fr); } .mid, .zone, .dbox { min-width:0; width:100%; }
+  .uc { grid-template-columns:1fr; } .tabs { flex-direction:row; overflow-x:auto; } .tab { min-width:200px; }
+  .pane { grid-template-columns:1fr; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pf-q { grid-template-columns:1fr; }
+  .plan { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 0; } .plan::before { display:none; }
+}
+@media (max-width:760px) {
+  .band { padding-block:60px; }
+  .brand span { display:none; }
+  .facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .needs, .spot, .steps, .team, .story, .oc { grid-template-columns:minmax(0,1fr); } .sp { grid-template-columns:minmax(0,1fr); }
+  .agents, .agents.a3, .agents.a1 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .agrp { grid-template-columns:minmax(0,1fr); } .ag-g.ext { border-left:0; padding-left:0; border-top:1px dashed #5c4c61; padding-top:18px; }
+  .wall { grid-template-columns:repeat(2,minmax(0,1fr)); } .wm { min-height:88px; } .wm img { max-height:36px; max-width:72%; } .wm img.tall { max-height:50px; }
+  .dlg, .dlg.portrait { grid-template-columns:1fr; padding:20px; gap:16px; } .dlg .scr { order:-1; margin-top:40px; } .dlg.portrait .scr { height:min(60vh,540px); }
+  .recipe .r { grid-template-columns:1fr; gap:2px; }
+}
+@media (max-width:460px) { .stats { grid-template-columns:1fr; } .plan { grid-template-columns:1fr; } .t4 .mod { font-size:12px; } .chips { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+
+<nav class="top" aria-label="Agenda">
+  <div class="in">
+    <div class="brand"><i></i>Insider One<span>&nbsp;× Beauté</span></div>
+    <div class="agenda" id="agenda">
+      <a href="#accueil" data-s="accueil"><span>01</span>Introduction</a>
+      <a href="#cas-usage" data-s="cas-usage"><span>02</span>Cas d'usage</a>
+      <a href="#references" data-s="references"><span>03</span>Références</a>
+      <a href="#accompagnement" data-s="accompagnement"><span>04</span>Accompagnement</a>
+      <a href="#etapes" data-s="etapes"><span>05</span>Prochaines étapes</a>
+      <a href="#contact" data-s="contact"><span>06</span>Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- 01 · Introduction -->
+<section class="hero" id="accueil" data-ch="accueil"><div class="in">
+  <div class="kick"><b>01</b>Introduction · Beauté &amp; Cosmétique</div>
+  <h1>La plateforme <em>AI-native</em> d'expérience omnicanale et d'engagement client</h1>
+  <p class="lead">La plateforme de bout en bout, avec une CDP intégrée, pour orchestrer le parcours client sur le plus large éventail de canaux et offrir des expériences aussi uniques que chaque cliente, avec un retour sur investissement plus rapide.</p>
+  <div class="facts">
+    <div><b>26</b><span>bureaux dans le monde</span></div>
+    <div><b>2 500</b><span>clients</span></div>
+    <div><b>2 000</b><span>collaborateurs, dont 500 développeurs</span></div>
+    <div><b>500 M$</b><span>levés en série E</span></div>
+  </div>
+  <div class="trust"><strong>SOUTENU PAR</strong><span>Sequoia</span><span>General Atlantic</span><span>Riverwood Capital</span><span class="sep"></span>
+    <span class="cert">ISO 22301</span><span class="cert">ISO 27001:2022</span><span class="cert">RGPD</span><span class="cert">SOC 2 Type II</span><span class="pgrp"><strong>PARTENAIRES</strong><span class="cert plg"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#4285F4"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053z"/></svg><b>Google</b></span><span class="cert plg"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#0467DF"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a7 7 0 0 0 .265.86 5.3 5.3 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.7 3.7 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a45 45 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.26 2.26 0 0 1 1.088-.285"/></svg><b>Meta</b></span><span class="cert plg"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#29B5E8"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18s-1.142-.534-1.142-1.18c0-.647.419-1.18 1.142-1.18S24 2.812 24 3.459m-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951m-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153M7.602 12.4a2 2 0 0 0 .076-.456c0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876m1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408s1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408m4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408s-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902m9.093 6.011a.4.4 0 0 0-.114-.266l-.57-.571a.35.35 0 0 0-.267-.114.4.4 0 0 0-.266.114l-.571.57a.4.4 0 0 0-.114.267c0 .076.038.19.114.267l.57.57a.35.35 0 0 0 .267.114.4.4 0 0 0 .266-.114l.571-.57a.4.4 0 0 0 .114-.267m1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.4.4 0 0 1-.267-.114L8.82 12.514a.4.4 0 0 1-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.4.4 0 0 1 .267-.114h.608a.4.4 0 0 1 .267.114l2.016 2.016a.35.35 0 0 1 .114.267v.608c-.076.077-.114.19-.19.229m5.593 5.44-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94m2.549-7.533-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.64 1.64 0 0 1-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></svg><b>Snowflake</b></span><span class="cert plg"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#FF3621"><path d="M.95 14.184 12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg><b>Databricks</b></span><span class="cert plg"><svg viewBox="0 0 512 512" aria-hidden="true" style="fill:#111111"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M196.4 185.8v-48.6c0-4.1 1.5-7.2 5.1-9.2l97.8-56.3c13.3-7.7 29.2-11.3 45.6-11.3 61.4 0 100.4 47.6 100.4 98.3 0 3.6 0 7.7-.5 11.8l-101.5-59.4c-6.1-3.6-12.3-3.6-18.4 0zm228.3 189.4V259c0-7.2-3.1-12.3-9.2-15.9L287 168.4l42-24.1c3.6-2 6.7-2 10.2 0l97.8 56.4c28.2 16.4 47.1 51.2 47.1 85 0 38.9-23 74.8-59.4 89.6zM166.2 272.8l-42-24.6c-3.6-2-5.1-5.1-5.1-9.2V126.4c0-54.8 42-96.3 98.8-96.3 21.5 0 41.5 7.2 58.4 20l-100.9 58.4c-6.1 3.6-9.2 8.7-9.2 15.9v148.5zm90.4 52.2-60.2-33.8v-71.7l60.2-33.8 60.2 33.8v71.7zm38.7 155.7c-21.5 0-41.5-7.2-58.4-20l100.9-58.4c6.1-3.6 9.2-8.7 9.2-15.9V237.9l42.5 24.6c3.6 2 5.1 5.1 5.1 9.2v112.6c0 54.8-42.5 96.3-99.3 96.3zM173.8 366.5l-97.7-56.3C47.9 293.8 29 259 29 225.2c0-39.4 23.6-74.8 59.9-89.6v116.7c0 7.2 3.1 12.3 9.2 15.9l128 74.2-42 24.1c-3.6 2-6.7 2-10.2 0zm-5.6 84c-57.9 0-100.4-43.5-100.4-97.3 0-4.1.5-8.2 1-12.3l100.9 58.4c6.1 3.6 12.3 3.6 18.4 0l128.5-74.2v48.6c0 4.1-1.5 7.2-5.1 9.2l-97.8 56.3c-13.3 7.7-29.2 11.3-45.6 11.3zm127 60.9c62 0 113.7-44 125.4-102.4 57.3-14.9 94.2-68.6 94.2-123.4 0-35.8-15.4-70.7-43-95.7 2.6-10.8 4.1-21.5 4.1-32.3 0-73.2-59.4-128-128-128-13.8 0-27.1 2-40.4 6.7-23-22.5-54.8-36.9-89.6-36.9-62 0-113.7 44-125.4 102.4-57.3 14.8-94.2 68.6-94.2 123.4 0 35.8 15.4 70.7 43 95.7-2.6 10.8-4.1 21.5-4.1 32.3 0 73.2 59.4 128 128 128 13.8 0 27.1-2 40.4-6.7 23 22.5 54.8 36.9 89.6 36.9"/></svg><b>OpenAI</b></span><span class="cert plg"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#191919"><path d="M17.304 3.541h-3.672l6.696 16.918H24Zm-10.608 0L0 20.459h3.744l1.37-3.553h7.005l1.369 3.553h3.744L10.536 3.541Zm-.371 10.223L8.616 7.82l2.291 5.945Z"/></svg><b>Anthropic</b></span></span></div>
+  <div class="marq" aria-label="Marques beauté clientes d'Insider One"><div class="row" id="marq"></div></div>
+</div></section>
+
+<section class="band alt" id="besoins" data-ch="accueil"><div class="in">
+  <div class="kick">Évolution des besoins</div>
+  <h2>Vers la plateforme omnicanale</h2>
+  <p class="lead">La consolidation des outils et l'intelligence artificielle au service de la performance et de la connaissance client.</p>
+  <div class="needs">
+    <div class="need"><b>01</b><h3>Consolidation</h3><p>Simplifier l'architecture technologique en remplaçant les solutions isolées par une plateforme unique.</p></div>
+    <div class="need"><b>02</b><h3>Réduction des coûts</h3><p>Optimiser les budgets IT et opérationnels en éliminant les redondances applicatives.</p></div>
+    <div class="need"><b>03</b><h3>Vision client 360°</h3><p>Unifier les données comportementales pour une compréhension précise et prédictive des parcours d'achat.</p></div>
+    <div class="need"><b>04</b><h3>IA &amp; automatisation</h3><p>Bénéficier d'une IA générative mieux entraînée, qui connaît vos données, au sein de la plateforme.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="plateforme" data-ch="accueil"><div class="in">
+  <div class="pf-q"><div><div class="kick">La plateforme</div><h2>Une seule plateforme, conçue comme un système unique</h2></div>
+    <blockquote>Les données clients, la décision par l'IA et l'engagement multicanal ont été conçus ensemble, et non assemblés au fil des acquisitions.</blockquote></div>
+  <div class="board">
+    <div class="dbox agentic"><div class="lab"><b><span>✦</span>Agentic</b><small>AI Agent Layer</small></div>
+      <div class="agrp">
+        <div class="ag-g"><div class="ag-h">Agents internes<small>Dans la plateforme, pour vos équipes</small></div>
+          <div class="agents a3"><button class="mod" data-v="insight">Insight<br>Agent<i class="play"></i></button><button class="mod" data-v="troubleshoot">Troubleshooting<br>Agent<i class="play"></i></button><button class="mod" data-v="decision">Decision<br>Agent<i class="play"></i></button><button class="mod" data-v="callagent">Call an<br>Agent<i class="play"></i></button><button class="mod" data-v="design">Design<br>Agent<i class="play"></i></button><button class="mod" data-v="campaign">Campaign<br>Agent<i class="play"></i></button></div></div>
+        <div class="ag-g ext"><div class="ag-h">Agents externes<small>Face à vos clientes</small></div>
+          <div class="agents a1"><button class="mod" data-v="shopping">Shopping<br>Agent<i class="play"></i></button><button class="mod" data-v="support">Support<br>Agent<i class="play"></i></button></div></div>
+      </div></div>
+    <div class="main">
+      <button class="dbox zone ing" data-v="data"><h3>Connexion aux sources externes</h3><ul><li>Web &amp; app SDK</li><li>Cloud connectors</li><li>Zero-copy integrations</li><li>REST API / CSV / SFTP</li><li>Catalogue API / XML</li><li>Integration Hub</li></ul><div class="plogos"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M.95 14.184 12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg>Databricks</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18s-1.142-.534-1.142-1.18c0-.647.419-1.18 1.142-1.18S24 2.812 24 3.459m-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951m-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153M7.602 12.4a2 2 0 0 0 .076-.456c0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.560-.152-1.940.533-.381.685-.153 1.560.532 1.940l2.701 1.560-2.701 1.560c-.685.380-.913 1.256-.533 1.940.380.685 1.256.914 1.940.533l4.832-2.777c.343-.267.571-.533.647-.876m1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408s1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408m4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408s-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902m9.093 6.011a.4.4 0 0 0-.114-.266l-.57-.571a.35.35 0 0 0-.267-.114.4.4 0 0 0-.266.114l-.571.57a.4.4 0 0 0-.114.267c0 .076.038.19.114.267l.57.57a.35.35 0 0 0 .267.114.4.4 0 0 0 .266-.114l.571-.57a.4.4 0 0 0 .114-.267m1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.4.4 0 0 1-.267-.114L8.82 12.514a.4.4 0 0 1-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.4.4 0 0 1 .267-.114h.608a.4.4 0 0 1 .267.114l2.016 2.016a.35.35 0 0 1 .114.267v.608c-.076.077-.114.19-.19.229m5.593 5.44-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94m2.549-7.533-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.64 1.64 0 0 1-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></svg>Snowflake</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.7 6.7 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.37 9.37 0 0 0-2.821-4.552l-.043.043.006-.05A9.34 9.34 0 0 0 12.19 2.38m-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.190 5.190 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.6 2.6 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.75 6.75 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.19 5.19 0 0 1 3.67-1.69z"/></svg>Google Cloud</span><span>Amazon</span></div><i class="play"></i></button>
+      <div class="mid">
+        <button class="dbox zone prof" data-v="profiles"><h3>Profil client unifié</h3><div class="chips"><span>Events</span><span>Attributes</span><span>Preferences</span><span>Consent</span><span>Channels</span><span>Affinity</span></div><i class="play"></i></button>
+        <button class="dbox zone lk" data-v="lookup">Product &amp; lookup tables<i class="play"></i></button></div>
+      <div class="dbox eng"><h3>Engagement layer</h3><div class="sub">OMNICHANNEL MESSAGING</div>
+        <div class="t4"><button class="mod" data-v="email">Email<i class="play"></i></button><button class="mod" data-v="sms">SMS / RCS<i class="play"></i></button><button class="mod" data-v="push">Push<i class="play"></i></button><button class="mod" data-v="whatsapp">WhatsApp<i class="play"></i></button></div>
+        <div class="sub">PERSONALISED EXPERIENCES</div>
+        <div class="t4"><button class="mod" data-v="web">Web<i class="play"></i></button><button class="mod" data-v="app">App<i class="play"></i></button><button class="mod" data-v="reco">Smart<br>Reco<i class="play"></i></button><button class="mod" data-v="search">Search<i class="play"></i></button></div>
+        <div class="sub">RETARGETING ADS</div>
+        <div class="t4 t3"><div class="mod static">Meta</div><div class="mod static">Google</div><div class="mod static">TikTok</div></div></div>
+    </div>
+  </div>
+  <div class="pf-foot"><i></i>Cliquez sur un module pour le voir en action · démonstrations sur une marque de cosmétique fictive</div>
+</div></section>
+
+<!-- 02 · Cas d'usage -->
+<section class="band alt" id="cas-usage" data-ch="cas-usage"><div class="in">
+  <div class="kick"><b>02</b>Cas d'usage</div>
+  <h2>Quatre parcours que les marques beauté lancent en premier</h2>
+  <div class="uc">
+    <div class="tabs" role="tablist" aria-label="Cas d'usage">
+      <button class="tab" role="tab" aria-selected="true" data-u="0"><b>Réapprovisionnement</b><span>Le produit arrive à sa fin</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-u="1"><b>Vente croisée</b><span>De la crème solaire aux hydratants</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-u="2"><b>VIP boutique en ligne</b><span>Faire acheter en ligne les VIP magasin</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-u="3"><b>Agent WhatsApp</b><span>Une conseillère beauté dans WhatsApp</span></button>
+    </div>
+    <div class="pane" id="pane" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<!-- 03 · Références -->
+<section class="band" id="references" data-ch="references"><div class="in">
+  <div class="kick"><b>03</b>Références</div>
+  <h2>Nos clients dans la beauté</h2>
+  <p class="lead">Les marques marquées d'un point ont un résultat à découvrir : cliquez dessus.</p>
+  <div class="wall" id="wall"></div>
+  <div class="stats" id="stats">
+    <div class="st" data-b="loreal"><div class="b"><img src="logos/loreal-w.png" alt="L'Oréal"></div><div class="n">+12 %</div><p>de taux de conversion</p></div>
+    <div class="st" data-b="avon"><div class="b"><img src="logos/avon-w.png" alt="Avon"></div><div class="n">+37 %</div><p>de taux de réapprovisionnement</p></div>
+    <div class="st" data-b="clarins"><div class="b"><img class="tall" src="logos/clarins-w.png" alt="Clarins"></div><div class="n">×20</div><p>ventes via WhatsApp, et +8 % de ventes en ligne</p></div>
+    <div class="st" data-b="watsons"><div class="b"><img src="logos/watsons-w.png" alt="Watsons"></div><div class="n">−12 %</div><p>d'intervalle entre deux achats</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="marionnaud" data-ch="references"><div class="in">
+  <div class="kick">Success story · Marionnaud</div>
+  <h2>Marionnaud orchestre son CRM omnicanal : email, SMS et WhatsApp</h2>
+  <div class="story">
+    <div>
+      <img class="mlogo" src="logos/marionnaud.png" alt="Marionnaud">
+      <blockquote>« L'unification conversationnelle est un levier technologique crucial. »</blockquote>
+      <h3>Le défi CRM &amp; fidélisation</h3>
+      <p>Déployer un lifecycle marketing ultra-personnalisé pour réengager les clientes et limiter l'attrition, avec un focus sur l'abandon de panier, le réapprovisionnement et l'unification conversationnelle.</p>
+      <h3>Les cas d'usage omnicanaux</h3>
+      <p><b>Email &amp; orchestration</b> : relance panier et réapprovisionnement. <b>WhatsApp &amp; RCS</b> : commerce conversationnel. <b>Segmentation RFM</b> : offres prédictives. <b>App Cards</b> : engagement continu dans l'app.</p>
+    </div>
+    <div>
+      <div class="chan" id="chan" role="group" aria-label="Canal">
+        <button aria-pressed="true" data-c="0">Email</button><button aria-pressed="false" data-c="1">Web push</button><button aria-pressed="false" data-c="2">App push</button><button aria-pressed="false" data-c="3">Web Suite</button>
+      </div>
+      <div class="big"><div class="n" id="bigN">+160 %</div><div class="l" id="bigL">d'uplift du taux de conversion via l'email</div><div class="u" id="bigU">Relance panier et réapprovisionnement orchestrés dans les parcours.</div></div>
+      <div class="small">Résultats observés en moyenne par trimestre.</div>
+    </div>
+  </div>
+  <div class="spot">
+    <div class="sp"><div class="bd"><img src="logos/lancome.png" alt="Lancôme"><span>Relance d'abandon de navigation</span></div><div class="n">34,62 %<small>taux de conversion</small></div><p>Un web push rappelle le dernier produit consulté. Un taux de conversion élevé montre un message pertinent : celles qui cliquent sont prêtes à acheter.</p></div>
+    <div class="sp"><div class="bd"><img class="tall" src="logos/kiehls.png" alt="Kiehl's"><span>Retour en stock</span></div><div class="n">81,82 %<small>de taux de clic · 31,82 % d'ajout au panier</small></div><p>Les clientes inscrites sont prévenues dès le retour en stock du produit attendu, avec une sélection de best-sellers en complément.</p></div>
+  </div>
+</div></section>
+
+<!-- 04 · Accompagnement -->
+<section class="band" id="accompagnement" data-ch="accompagnement"><div class="in">
+  <div class="kick"><b>04</b>Accompagnement</div>
+  <h2>Un programme d'intégration conçu pour vous</h2>
+  <p class="lead">Une équipe locale dédiée à l'intégration d'Insider One et à la réussite de vos cas d'usage, du lancement à la première campagne.</p>
+  <div class="plan">
+    <div class="ph"><div class="dot">1</div><h3>Pre kick-off</h3><ul><li>Lancement du projet</li><li>Cas d'usage et mise en relation de toutes les parties prenantes</li></ul></div>
+    <div class="ph"><div class="dot">2</div><h3>Data workshop</h3><ul><li>Caractéristiques techniques, avec votre équipe technique</li><li>Critères de réussite de l'intégration</li></ul></div>
+    <div class="ph"><div class="dot">3</div><h3>Configuration</h3><ul><li>Intégration et mise en œuvre</li><li>Configuration des tests et recette conjointe</li></ul></div>
+    <div class="ph"><div class="dot">✓</div><h3>Go live</h3><ul><li>Première campagne, premiers revenus</li><li>Bilan de l'intégration et affectation de l'équipe Customer Success</li></ul></div>
+  </div>
+  <div class="team">
+    <div class="tm" data-g="integ"><div class="tmh"><h3>Intégration &amp; onboarding</h3><span>Pendant l'intégration</span></div><p class="hint">Cliquez sur un rôle pour découvrir sa mission.</p><div class="roles" role="group" aria-label="Rôles de l'équipe d'intégration"></div><div class="role" aria-live="polite"></div></div>
+    <div class="tm" data-g="run"><div class="tmh"><h3>Run &amp; Customer Success</h3><span>Après le go live</span></div><p class="hint">Cliquez sur un rôle pour découvrir sa mission.</p><div class="roles" role="group" aria-label="Rôles de l'équipe Customer Success"></div><div class="role" aria-live="polite"></div></div>
+  </div>
+  <div class="oc"><div><h3>Insider One Onboarding Center</h3><p>Une intégration documentée, étape par étape, avec une visibilité totale sur l'avancement grâce à une barre de progression.</p></div>
+    <div><div class="bar" aria-hidden="true"><i></i></div><div class="bar-l"><span>Pre kick-off</span><span>Data workshop</span><span>Configuration</span><span>Go live</span></div></div></div>
+</div></section>
+
+<!-- 05 · Prochaines étapes -->
+<section class="band alt" id="etapes" data-ch="etapes"><div class="in">
+  <div class="kick"><b>05</b>Prochaines étapes</div>
+  <h2>Ouvrir le capot, à votre rythme</h2>
+  <div class="steps">
+    <div class="sx"><div class="ic">▶</div><h3>Démo sur vos cas d'usage</h3><p>Une démonstration construite sur vos parcours prioritaires et vos canaux.</p></div>
+    <div class="sx"><div class="ic">⌘</div><h3>Sandbox</h3><p>Un environnement pour prendre en main le panel avec vos équipes.</p></div>
+    <div class="sx"><div class="ic">✦</div><h3>POC ou RFP</h3><p>Un périmètre de test ou un cahier des charges, avec des critères de succès partagés.</p></div>
+    <div class="sx"><div class="ic">⚙</div><h3>Atelier technique</h3><ul><li>Étude de votre architecture actuelle</li><li>Modèle de données : clients, produits, magasins</li><li>Fréquences : temps réel, quotidien, à la demande</li><li>Architecture cible et simplification de la stack</li></ul></div>
+    <div class="sx"><div class="ic">€</div><h3>Business plan</h3><ul><li>Entretiens avec vos parties prenantes</li><li>Matrice et scoring des cas d'usage</li><li>ROI à 3 ans</li></ul></div>
+    <div class="sx"><div class="ic">☏</div><h3>Échanges avec nos clients</h3><p>Des retours d'expérience de marques qui ont migré vers Insider One, comme Etam ou Groupe SEB.</p></div>
+  </div>
+</div></section>
+<!-- 06 · Contact -->
+<section class="band" id="contact" data-ch="contact"><div class="in">
+  <div class="ct">
+    <div>
+      <div class="kick"><b>06</b>Contact</div>
+      <h2>Prenons 30 minutes pour échanger</h2>
+      <p class="lead">Votre interlocuteur Insider One vous présente une démo construite sur vos cas d'usage.</p>
+      <ul class="ct-why">
+        <li><span class="ic">1</span><div><b>Un premier échange de 30 minutes</b><span>Vos priorités, vos canaux, votre stack actuelle.</span></div></li>
+        <li><span class="ic">2</span><div><b>Une démo sur vos parcours</b><span>Les modules qui vous intéressent, montrés sur votre marque.</span></div></li>
+        <li><span class="ic">3</span><div><b>Une suite à votre rythme</b><span>Sandbox, POC ou atelier technique, selon vos priorités.</span></div></li>
+      </ul>
+    </div>
+    <div class="bk">
+        <div><span class="bk-k">Prendre rendez-vous</span><h3>Réservez 30 minutes dans l'agenda de votre interlocuteur</h3><p>Choisissez le créneau qui vous convient : l'invitation arrive directement dans votre agenda.</p></div>
+        <a class="bkb" href="https://calendar.app.google/atzupgjG8caNrRjW9" target="_blank" rel="noopener">Choisir un créneau <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">Insider One · démonstrations réalisées sur une marque de cosmétique fictive et dans l'environnement de démo Insider One. Les résultats clients sont issus des études de cas Insider One.</div></footer>
+
+<div class="veil" id="veil" hidden>
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="mTi">
+    <button class="x" id="mX" aria-label="Fermer la vidéo">✕</button>
+    <div class="txt"><div><div class="kick" id="mEy"></div><h3 id="mTi"></h3></div><ol class="pts" id="mPts"></ol></div>
+    <div class="scr" id="mScr"><video id="mV" muted playsinline autoplay loop controls preload="auto"></video></div>
+    <div class="vfoot" id="mFt"></div>
+  </div>
+</div>
+
+<script>
+const MODS = [{"key": "insight", "ey": "AGENT ONE · INSIGHT AGENT", "ti": "Posez une question, obtenez l'analyse et le graphique", "ft": "Démonstration dans l'environnement de démo Insider One", "pts": [{"h": "Il répond comme un analyste", "p": "La conclusion d'abord, puis les chiffres et le graphique."}, {"h": "Du constat à l'action", "p": "Il indique quoi regarder ensuite : ici, les clientes sans réachat."}, {"h": "Un rapport qui revient seul", "p": "Épinglez la réponse au dashboard ou recevez-la chaque lundi."}], "w": 2560, "h": 1440}, {"key": "troubleshoot", "ey": "AGENT ONE · TROUBLESHOOTING AGENT", "ti": "Comprendre pourquoi un message n'est pas parti, sans ouvrir de ticket", "ft": "Démonstration sur une marque fictive de cosmétique · diagnostic illustratif", "pts": [{"h": "Une question en langage naturel", "p": "Dans le chat Agent One Teams, il demande le parcours, l'identifiant de la cliente et la date."}, {"h": "La cause la plus probable, preuves à l'appui", "p": "Événement reçu, entrée dans le parcours, consentement, puis la cause : ici, la limite de fréquence."}, {"h": "Une prochaine action concrète", "p": "Il recommande la correction sans rien modifier : l'agent est en lecture seule."}], "w": 2560, "h": 1440}, {"key": "decision", "ey": "AGENT ONE · DECISION AGENT", "ti": "Pour chaque cliente, le Decision Agent choisit le message, le canal et le moment", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Il lit les données de chaque cliente", "p": "Historique d'achat, canal préféré, heure de lecture, visites récentes."}, {"h": "Il décide : contenu, canal, moment", "p": "WhatsApp à 9h pour l'une, email à 20h30 pour l'autre."}, {"h": "Il sait aussi ne rien envoyer", "p": "Une cliente qui a déjà racheté en boutique n'est pas relancée."}], "w": 2560, "h": 1440}, {"key": "callagent", "ey": "AGENT ONE · CALL AN AGENT", "ti": "Une consigne en langage naturel, une réponse par cliente, au cœur du parcours", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Vous écrivez la consigne", "p": "Avec les données de la cliente : type de peau, produit acheté, préoccupation déclarée."}, {"h": "Une réponse structurée par cliente", "p": "L'étape suivante de sa routine et une phrase de conseil, parmi vos soins."}, {"h": "Les éléments suivants agissent", "p": "Routage vers le bon email, conseil inséré dans le message, étape enregistrée dans le profil."}, {"h": "Complémentaire du Decision Agent", "p": "Le Decision Agent apprend et choisit le canal et le moment. Call an Agent applique votre consigne."}], "w": 2560, "h": 1440}, {"key": "design", "ey": "AGENT ONE · DESIGN AGENT", "ti": "Décrivez votre pop-up, le Design Agent le crée à vos couleurs", "ft": "Démonstration dans l'environnement de démo Insider One", "pts": [{"h": "Une phrase suffit", "p": "Mise en page, texte et visuel générés à partir de votre demande."}, {"h": "Toujours dans votre charte", "p": "Couleurs, polices et logo repris de vos Brand Settings."}, {"h": "Vous ajustez en langage naturel", "p": "Un compte à rebours, un autre ton : il modifie en quelques secondes."}], "w": 2560, "h": 1440}, {"key": "campaign", "ey": "AGENT ONE · CAMPAIGN AGENT", "ti": "Un brief en une phrase, un brouillon de campagne prêt à valider", "ft": "Démonstration dans l'environnement de démo Insider One", "pts": [{"h": "Il choisit le canal et rédige", "p": "Message, objectif et réglages du canal remplis pour vous."}, {"h": "L'audience est construite pour vous", "p": "Un agent dédié définit les destinataires à partir du brief."}, {"h": "Rien ne part sans vous", "p": "Le brouillon est enregistré, vous validez avant tout envoi."}], "w": 2560, "h": 1440}, {"key": "shopping", "ey": "AGENT ONE · SHOPPING AGENT", "ti": "Le conseil d'une vendeuse sur le site, à toute heure", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Il pose les bonnes questions", "p": "Type de peau, moment d'utilisation : il affine avant de proposer."}, {"h": "Produits et panier dans le chat", "p": "La cliente ajoute au panier sans quitter la conversation."}, {"h": "Un cross-sell naturel", "p": "Il propose le soin complémentaire au bon moment."}], "w": 2560, "h": 1440}, {"key": "support", "ey": "AGENT ONE · SUPPORT AGENT", "ti": "Le service client répond tout de suite, et passe la main quand il le faut", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Les questions simples réglées seules", "p": "Suivi de commande et livraison, sans attente."}, {"h": "Passage fluide à une conseillère", "p": "Elle reprend la conversation avec tout le contexte."}, {"h": "La cliente n'a rien à répéter", "p": "Commande, historique et demande sont déjà connus."}], "w": 780, "h": 1688}, {"key": "data", "ey": "CONNEXION AUX SOURCES EXTERNES", "ti": "Toutes vos sources de données connectées, sans projet IT lourd", "ft": "Démonstration dans l'environnement de démo Insider One", "pts": [{"h": "Connecteurs natifs", "p": "Data warehouses, CDP, stockage cloud et régies, en source ou destination."}, {"h": "Intégration du site guidée", "p": "Tag et objets page, produit, panier, transaction, étape par étape."}, {"h": "Imports suivis en temps réel", "p": "Fichiers CSV, segments et tables, avec leur statut."}], "w": 1568, "h": 760}, {"key": "profiles", "ey": "PROFIL CLIENT UNIFIÉ", "ti": "Un seul profil par cliente : web, app, CRM et boutique", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Événements en direct", "p": "Web, app, boutique, email et CRM dans un même profil."}, {"h": "Vos attributs métier", "p": "Type de peau, diagnostic, quiz routine : vos données."}, {"h": "Des segments prédictifs", "p": "Probabilité d'achat et affinités, pour chaque cliente."}], "w": 2560, "h": 1440}, {"key": "lookup", "ey": "PRODUCT & LOOKUP TABLES", "ti": "Votre catalogue et vos tables de référence, au service de chaque campagne", "ft": "Écrans réels Insider One · produits de Lysane Paris, marque fictive", "pts": [{"h": "Un catalogue par enseigne", "p": "Chaque soin avec son stock, sa catégorie et vos attributs métier."}, {"h": "L'analytique en langage naturel", "p": "Agent One Teams compare consultations, commandes et CA par produit."}, {"h": "Des tables de référence", "p": "Réassort, paliers fidélité, routines : utilisées par les parcours et la reco."}], "w": 1568, "h": 760, "vq": "p2"}, {"key": "email", "ey": "OMNICHANNEL MESSAGING · EMAIL", "ti": "Un seul email, adapté à chaque cliente et à chaque langue", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Des blocs dynamiques", "p": "Le conseil change selon son type de peau."}, {"h": "Produits recommandés", "p": "Les produits choisis pour elle par Smart Recommender."}, {"h": "Une version par langue", "p": "Traduite par l'IA, bloc par bloc."}], "w": 2560, "h": 1440}, {"key": "sms", "vq": "r2", "ey": "OMNICHANNEL MESSAGING · SMS / RCS", "ti": "L'IA rédige vos SMS, vous gardez la main", "ft": "Écrans réels de la plateforme Insider One · marque fictive côté cliente", "pts": [{"h": "Generate Text dans l'éditeur", "p": "Un prompt, un cas d'usage, une langue : Sirius AI propose plusieurs textes prêts à l'emploi."}, {"h": "Vous choisissez", "p": "La suggestion retenue s'applique au message et l'aperçu se met à jour. Tout reste modifiable."}, {"h": "Du SMS à l'achat", "p": "Le lien mène la cliente à la fiche produit, prête à ajouter au panier."}], "w": 2560, "h": 1440}, {"key": "push", "vq": "r2", "ey": "OMNICHANNEL MESSAGING · PUSH", "ti": "Des notifications rédigées avec l'IA, du panel au téléphone", "ft": "Écrans réels de la plateforme Insider One · marque fictive côté cliente", "pts": [{"h": "Titre proposé par Sirius AI", "p": "Décrivez le message, l'IA propose plusieurs titres en français, vous choisissez."}, {"h": "Aperçu immédiat", "p": "La notification s'affiche telle que la cliente la recevra."}, {"h": "Du push à l'achat", "p": "Un tap ouvre la fiche produit, prête à ajouter au panier."}], "w": 2560, "h": 1440}, {"key": "whatsapp", "vq": "r2", "ey": "OMNICHANNEL MESSAGING · WHATSAPP", "ti": "Un carrousel de soins dans WhatsApp, rédigé avec l'IA", "ft": "Écrans réels de la plateforme Insider One · marque fictive côté cliente", "pts": [{"h": "Template Carrousel", "p": "Un message d'intro, puis 2 à 6 cartes avec image, texte et bouton."}, {"h": "Rédigé par Sirius AI", "p": "Prompt, cas d'usage et secteur beauté : l'IA propose le texte en français, vous choisissez."}, {"h": "Personnalisé dans Architect", "p": "L'image et le texte de chaque carte se personnalisent pour chaque cliente."}], "w": 2560, "h": 1440}, {"key": "web", "ey": "PERSONALISED EXPERIENCES · WEB", "ti": "Chaque cliente voit un site construit pour elle", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Un hero adapté à son cycle de rachat", "p": "Sa crème arrive à sa fin : le site le sait et lui propose de la renouveler."}, {"h": "Des recommandations qui suivent sa routine", "p": "Sérum vu cette semaine, soin associé à sa crème, privilège fidèle."}, {"h": "Cross-sell au moment de l'achat", "p": "Un clic pour renouveler, un clic pour ajouter le produit complémentaire."}], "w": 2560, "h": 1440}, {"key": "app", "ey": "PERSONALISED EXPERIENCES · APP", "ti": "Une app qui connaît la routine de chaque cliente", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Un accueil personnalisé", "p": "Le soin à renouveler mis en avant dès l'ouverture."}, {"h": "InStory dans l'app", "p": "Sa routine et une offre limitée, en stories plein écran."}, {"h": "App Cards", "p": "Offres et points fidélité restent dans sa boîte de réception."}], "w": 780, "h": 1688}, {"key": "reco", "ey": "PERSONALISED EXPERIENCES · SMART RECO", "ti": "Vos règles de recommandation, sur tous les canaux", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Stratégies Bundle", "p": "Produit épinglé, algorithme et filtre catalogue réunis."}, {"h": "Exclusions et affinités", "p": "Déjà acheté, produit consulté : écartés automatiquement."}, {"h": "Des algos omnicanaux", "p": "Appris du site, de l'app et de la boutique, utilisés partout."}], "w": 2560, "h": 1440}, {"key": "search", "ey": "PERSONALISED EXPERIENCES · SEARCH", "ti": "Une recherche que vos équipes pilotent", "ft": "Démonstration sur une marque fictive de cosmétique", "pts": [{"h": "Le lexique de vos clientes", "p": "Synonymes par langue : « teint terne » trouve l'Éclat."}, {"h": "Merchandising par mot-clé", "p": "Épingler, booster ou enterrer des produits et des gammes."}, {"h": "Reco et personnalisation", "p": "User-based, top sellers et affinités dans le pop-up."}], "w": 2560, "h": 1440}];
+const $ = (id) => document.getElementById(id);
+/* bandeau de marques */
+/* [nom, fichier logo, clé du résultat, logo haut] */
+const BRANDS = [["Kiehl's","kiehls","kiehls",1],["Watsons","watsons","watsons"],["Marionnaud","marionnaud","marionnaud"],["Lancôme","lancome","lancome"],["Avon","avon","avon"],["Clarins","clarins","clarins",1],["Shiseido","shiseido"],["L'Occitane en Provence","loccitane"],["Sephora","sephora"],["ICI Paris XL","iciparisxl"],["Gouiran Beauté","gouiran"],["Davines","davines"],["Melvita","melvita"],["Make Up For Ever","makeupforever",0,1],["La Roche-Posay","larocheposay",0,1],["L'Oréal","loreal","loreal"]];
+const logoImg = (f, n, tall) => { const im = document.createElement("img"); im.src = "logos/" + f + ".png"; im.alt = n; if (tall) im.className = "tall"; return im; };
+const mq = $("marq"); [...BRANDS, ...BRANDS].forEach(([n, f, k, t], i) => mq.append(logoImg(f, i < BRANDS.length ? n : "", t)));
+const wall = $("wall");
+BRANDS.forEach(([n, f, k, t]) => { const d = document.createElement(k ? "button" : "div"); d.className = "wm" + (k ? " has" : ""); d.append(logoImg(f, n, t)); if (k) { d.dataset.b = k; d.setAttribute("aria-label", n + " : voir le résultat"); } wall.append(d); });
+wall.addEventListener("click", (e) => {
+  const b = e.target.closest(".wm.has"); if (!b) return; const k = b.dataset.b;
+  wall.querySelectorAll(".wm").forEach((w) => w.classList.toggle("sel", w === b));
+  if (k === "marionnaud") { $("marionnaud").scrollIntoView({ behavior: "smooth" }); return; }
+  if (k === "lancome" || k === "kiehls") { document.querySelector(".spot").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  document.querySelectorAll(".st").forEach((s) => s.classList.toggle("sel", s.dataset.b === k));
+  const t = document.querySelector('.st[data-b="' + k + '"]'); if (t) t.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+/* équipe : le rôle de chacun (descriptions issues de la documentation Partner Success d'Insider One) */
+const ROLES = {
+  integ: [
+    { n:"Customer Onboarding Manager", one:"Le chef de projet de votre intégration, de la signature au go live.", p:[
+      "Recueille vos objectifs et vos cas d'usage, puis fixe avec vous le planning et les jalons.",
+      "Coordonne les équipes Insider One, vos équipes et vos agences jusqu'à la mise en ligne.",
+      "Forme vos équipes et définit avec vous les KPI et les critères de réussite.",
+      "Passe ensuite le relais à votre Customer Success Manager, avec un compte documenté."] },
+    { n:"Solution Architect", one:"Le responsable technique de votre intégration.", p:[
+      "Conçoit le plan d'intégration : SDK web et app, API, flux de données et catalogue.",
+      "Anime les ateliers techniques avec vos équipes IT et vos prestataires.",
+      "Traduit les cas d'usage complexes en étapes concrètes pour vos équipes.",
+      "Résout les problèmes techniques pendant la mise en place et pilote la partie technique des POC."] },
+    { n:"Deliverability Specialist", one:"Le garant de l'arrivée de vos messages dans la boîte de réception.", p:[
+      "Email : configure vos domaines d'envoi (DNS, DKIM, DMARC) et le plan de chauffe des adresses IP.",
+      "Surveille votre réputation d'envoi : listes noires, pièges à spam, fournisseurs de messagerie.",
+      "SMS et WhatsApp : suit la délivrabilité, la conformité et la relation avec les opérateurs."] } ],
+  run: [
+    { n:"Account Director", one:"Votre interlocuteur commercial.", p:[
+      "Pilote les sujets contractuels : tarifs, conditions, renouvellement et extension.",
+      "Entretient la relation avec vos sponsors côté direction.",
+      "S'aligne chaque semaine avec votre Customer Success Manager sur le suivi du compte."] },
+    { n:"Customer Success Manager", one:"Votre interlocuteur principal au quotidien, après le go live.", p:[
+      "Un conseiller sans objectif commercial, dédié à l'atteinte de vos objectifs business.",
+      "Points réguliers, analyse de vos campagnes, rapports et recommandations.",
+      "Construit avec vous la feuille de route et prépare les Business Reviews."] },
+    { n:"Customer Success Lead", one:"Le manager de l'équipe Customer Success.", p:[
+      "Encadre et forme les Customer Success Managers, et suit la qualité de l'accompagnement.",
+      "Intervient auprès de vos sponsors et de vos référents internes sur les sujets stratégiques."] },
+    { n:"Customer Education Manager", one:"Le responsable de la formation de vos équipes.", p:[
+      "Donne à vos équipes l'accès à la plateforme de formation dès l'onboarding.",
+      "Parcours en ligne et certifications sur chaque produit Insider One.",
+      "Webinars produit et bibliothèque de cas d'usage pour trouver de nouvelles idées."] },
+    { n:"Support Excellence Team", one:"L'équipe support, pour vos demandes techniques et opérationnelles.", p:[
+      "Prend en charge vos demandes via le Help Center Insider One.",
+      "Dépannage technique et administration de la plateforme.",
+      "Appui à la création de vos campagnes."] },
+    { n:"Executive Sponsors", one:"La direction d'Insider One impliquée dans votre compte.", p:[
+      "Des dirigeants, comme le VP Customer Success Europe, suivent votre programme.",
+      "Un alignement de direction à direction, notamment lors des Business Reviews."] } ] };
+document.querySelectorAll(".tm[data-g]").forEach((tm) => {
+  const list = ROLES[tm.dataset.g], box = tm.querySelector(".roles"), pane = tm.querySelector(".role");
+  const show = (i, anim) => {
+    const r = list[i]; pane.textContent = "";
+    const h = document.createElement("h4"); h.textContent = r.n;
+    const o = document.createElement("p"); o.className = "one"; o.textContent = r.one;
+    const ul = document.createElement("ul"); r.p.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
+    pane.append(h, o, ul);
+    box.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+    if (anim) { pane.classList.remove("swap"); void pane.offsetWidth; pane.classList.add("swap"); }
+  };
+  list.forEach((r, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = r.n; b.addEventListener("click", () => show(i, true)); box.append(b); });
+  show(0, false);
+});
+/* cas d'usage */
+const UC = [
+  { t:"Réapprovisionnement", why:"Relancer chaque cliente juste avant que son produit ne soit terminé, sur le canal où elle répond.", goals:["Fréquence d'achat","CLTV","Achats récurrents"],
+    rows:[["Segment","A acheté : Crème de Jour Régénérante · Affinité remise : élevée · Probabilité d'achat : élevée"],["Canaux","WhatsApp · App push · In-app"],["Délai","2 heures après l'entrée dans le segment"]],
+    ai:["Smart Segment Creator","Les clientes connues, avec moins de deux achats, sensibles aux promotions et enclines à acheter."],
+    msg:"Claire, votre Crème de Jour Régénérante arrive bientôt à sa fin ⏳ Renouvelez-la en un clic, avec 5 % offerts.", btns:["Racheter","Plus tard"], v:"decision" },
+  { t:"Vente croisée", why:"Faire découvrir une deuxième catégorie aux clientes qui n'en achètent qu'une.", goals:["Fréquence d'achat","CLTV","Ventes croisées"],
+    rows:[["Déclencheur","A acheté : crème solaire · A visité la catégorie Hydratants"],["Canaux","App push · Web push · SMS"],["Envoi","Send Time Optimization, à l'heure où chaque cliente ouvre"]],
+    ai:["Smart Journey Creator","« Créez un parcours de vente croisée pour les clientes qui ont acheté une crème solaire. Canaux : push, SMS et site. »"],
+    msg:"Après le soleil, l'hydratation ☀️ Découvrez notre nouvelle gamme d'hydratants, choisie pour vous.", btns:["Découvrir"], v:"campaign" },
+  { t:"VIP boutique en ligne", why:"Amener les meilleures clientes du magasin à acheter aussi en ligne.", goals:["Fréquence d'achat","CLTV","Achats en ligne"],
+    rows:[["Segment","VIP boutique · Achats en ligne : 0"],["Canaux","Email · SMS"],["Test","A/B 50 % · 50 %, sur 15 jours"]],
+    ai:["Smart Segment Creator","« Ciblez les clientes devenues VIP en boutique qui n'ont jamais acheté en ligne. Canaux : email et SMS. »"],
+    msg:"Claire, votre sélection VIP vous attend aussi en ligne : nos mascaras préférés, choisis pour vous.", btns:["Voir la sélection"], v:"profiles" },
+  { t:"Agent WhatsApp", why:"Une conseillère beauté disponible à toute heure dans WhatsApp, qui connaît la cliente et le catalogue.", goals:["Conversion","Panier moyen","Drive to store"],
+    list:[["Conseil produit","relier la fiche produit aux besoins, au budget et à la disponibilité"],["Découverte","type de peau, budget, préférences produit"],["Conseil d'utilisation","la routine et la complémentarité des produits"],["Drive to store","les boutiques proches de la cliente"],["Garde-fou","orienter vers un spécialiste de santé, répondre sur la composition et les allergènes"]],
+    msg:"Bonjour Claire ! Pour une peau mixte, je vous conseille le Sérum Éclat Intense le matin, avant votre crème. Il est disponible à la boutique Opéra.", btns:["Voir le sérum","Trouver la boutique"], v:"whatsapp" } ];
+function showUC(i) {
+  const u = UC[i], p = $("pane"); p.textContent = "";
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.u == i));
+  const L = document.createElement("div");
+  const h = document.createElement("h3"); h.textContent = u.t;
+  const w = document.createElement("p"); w.className = "why"; w.textContent = u.why;
+  const g = document.createElement("div"); g.className = "goals"; u.goals.forEach((x) => { const s = document.createElement("span"); s.textContent = x; g.append(s); });
+  const r = document.createElement("div"); r.className = "recipe";
+  if (u.rows) u.rows.forEach(([a, b]) => { const d = document.createElement("div"); d.className = "r"; const e = document.createElement("em"); e.textContent = a; const s = document.createElement("span"); s.textContent = b; d.append(e, s); r.append(d); });
+  if (u.ai) { const a = document.createElement("div"); a.className = "ai"; const b = document.createElement("b"); b.textContent = "IA · " + u.ai[0]; a.append(b, document.createTextNode(u.ai[1])); r.append(a); }
+  if (u.list) { const ul = document.createElement("ul"); ul.className = "wa-list"; u.list.forEach(([a, b]) => { const li = document.createElement("li"); const x = document.createElement("b"); x.textContent = a + " : "; li.append(x, document.createTextNode(b)); ul.append(li); }); r.append(ul); }
+  const pl = document.createElement("button"); pl.className = "pl"; pl.textContent = "Voir la démo"; pl.style.display = "inline-flex"; pl.addEventListener("click", () => openV(u.v, pl));
+  L.append(h, w, g, r, pl);
+  const ph = document.createElement("div"); ph.className = "phone"; ph.setAttribute("aria-label", "Exemple de message");
+  const who = document.createElement("div"); who.className = "who"; const av = document.createElement("i"); av.textContent = "LY"; who.append(av, document.createTextNode("Lysane Paris · exemple"));
+  const bub = document.createElement("div"); bub.className = "bub"; bub.textContent = u.msg; const sm = document.createElement("small"); sm.textContent = "09:41"; bub.append(sm);
+  const bt = document.createElement("div"); bt.className = "btns"; u.btns.forEach((x) => { const s = document.createElement("span"); s.textContent = x; bt.append(s); });
+  ph.append(who, bub, bt);
+  p.append(L, ph);
+}
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { showUC(+t.dataset.u); replay($("pane")); }));
+showUC(0);
+/* Marionnaud */
+const MAR = [["+160 %","d'uplift du taux de conversion via l'email","Relance panier et réapprovisionnement orchestrés dans les parcours."],
+  ["+85 %","d'uplift du taux de conversion via le web push","Des notifications web déclenchées par le comportement de navigation."],
+  ["+28 %","d'uplift du taux de conversion via l'app push","Des notifications app ciblées par la segmentation RFM, complétées par les App Cards."],
+  ["+12 %","d'uplift du taux de conversion via la Web Suite","La personnalisation du site, pour chaque visiteuse."]];
+$("chan").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.c;
+  $("chan").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  $("bigN").textContent = MAR[i][0]; $("bigL").textContent = MAR[i][1]; $("bigU").textContent = MAR[i][2]; });
+/* lecteur vidéo */
+const veil = $("veil"), dlg = $("dlg"), vid = $("mV"); let opener = null;
+function openV(k, from) {
+  const m = MODS.find((x) => x.key === k); if (!m) return; opener = from || null;
+  $("mEy").textContent = m.ey; $("mTi").textContent = m.ti; $("mFt").textContent = m.ft;
+  const ol = $("mPts"); ol.textContent = "";
+  m.pts.forEach((p, j) => { const li = document.createElement("li"); const n = document.createElement("span"); n.className = "n"; n.textContent = String(j + 1).padStart(2, "0");
+    const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = p.h; const s = document.createElement("span"); s.textContent = p.p || ""; d.append(b, s); li.append(n, d); ol.append(li); });
+  dlg.classList.toggle("portrait", m.h > m.w); $("mScr").style.aspectRatio = m.w + " / " + m.h;
+  vid.poster = "v/" + m.key + ".jpg" + (m.vq ? "?" + m.vq : ""); vid.src = "v/" + m.key + ".mp4" + (m.vq ? "?" + m.vq : ""); const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {});
+  veil.hidden = false; document.body.style.overflow = "hidden"; setTimeout(() => $("mX").focus({ preventScroll: true }), 30);
+}
+function closeV() { if (veil.hidden) return; veil.hidden = true; document.body.style.overflow = ""; vid.pause(); vid.removeAttribute("src"); vid.load(); if (opener) { opener.focus({ preventScroll: true }); opener = null; } }
+document.querySelectorAll(".mod[data-v], .zone[data-v]").forEach((b) => b.addEventListener("click", () => openV(b.dataset.v, b)));
+$("mX").addEventListener("click", closeV);
+veil.addEventListener("click", (e) => { if (e.target === veil) closeV(); });
+document.addEventListener("keydown", (e) => { if (!veil.hidden && e.key === "Escape") closeV(); });
+/* mouvement */
+let booted = false;
+function replay(el) { if (!booted || !el.classList.contains("on")) return; el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); }
+function tag(sel, cls, step, mod) { document.querySelectorAll(sel).forEach((el) => { const sib = [...el.parentElement.children].filter((x) => x.matches(sel)); const i = sib.indexOf(el);
+  el.classList.add("rv"); if (cls) el.classList.add(cls); if (step) el.style.setProperty("--d", (mod ? i % mod : i) * step + "ms"); }); }
+function headline(sel) { document.querySelectorAll(sel).forEach((h) => { const sp = document.createElement("span"); sp.className = "mi"; while (h.firstChild) sp.append(h.firstChild); h.append(sp); h.classList.add("ml"); }); }
+/* compteur : part de 0 et monte jusqu'à la valeur finale. delay en ms (négatif : remise à zéro seule), dur en ms. Un nouvel appel annule le précédent. */
+function count(el, delay, dur) {
+  const tn = [...el.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.textContent)); if (!tn) return;
+  if (!el.dataset.orig) el.dataset.orig = tn.textContent;
+  const orig = el.dataset.orig, m = orig.match(/^(\D*?)(\d[\d\s  ]*\d|\d)(?:,(\d+))?([\s\S]*)$/); if (!m) return;
+  const dec = m[3] ? m[3].length : 0, to = parseFloat(m[2].replace(/\D/g, "") + (dec ? "." + m[3] : ""));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { tn.textContent = orig; return; }
+  const run = (el._run = (el._run || 0) + 1), D = dur || 1500, f = (v) => v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  tn.textContent = m[1] + f(0) + m[4];
+  if (delay < 0) return; /* remise à zéro seule */
+  setTimeout(() => { if (el._run !== run) return; const t0 = performance.now();
+    const tick = (t) => { if (el._run !== run) return; const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); tn.textContent = p < 1 ? m[1] + f(to * e) + m[4] : orig; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); }, delay || 0);
+}
+/* chiffres clés de l'introduction : comptent à l'arrivée sur la page, puis à chaque retour sur l'introduction */
+function heroCounters() {
+  const nums = [...document.querySelectorAll(".hero .facts b")]; if (!nums.length) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let first = true, armed = true;
+  const go = () => { nums.forEach((b, i) => count(b, (first ? 1300 : 250) + i * 140, 2200)); first = false; armed = false; };
+  if (reduce || !("IntersectionObserver" in window)) return;
+  nums.forEach((b) => count(b, -1)); /* affiche 0 tant que la page n'est pas visible */
+  const start = () => { const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting && armed) go();
+    else if (!en.isIntersecting && !armed) { armed = true; nums.forEach((b) => count(b, -1)); }
+  }), { threshold: 0.6 }); io.observe(document.querySelector(".hero .facts")); };
+  if (document.visibilityState === "visible") start(); else document.addEventListener("visibilitychange", function v() { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", v); start(); } });
+}
+function motion() {
+  headline("main h1, main h2");
+  tag("main .kick"); tag("main .lead"); tag(".hero .facts, .hero .trust, .hero .marq");
+  [".hero .kick", ".hero h1", ".hero .lead", ".hero .facts", ".hero .trust", ".hero .marq"].forEach((q, i) => { const el = document.querySelector(q); if (el) el.style.setProperty("--d", 60 + i * 130 + "ms"); });
+  tag(".needs > .need", "", 110);
+  tag(".pf-q blockquote", "vr"); tag(".board > .agentic, .main > .ing, .main > .mid, .main > .eng", "", 140); tag(".agents > .mod, .t4 > .mod", "vs", 60, 6); tag(".pf-foot");
+  tag(".uc .tabs > .tab", "vl", 90); tag("#pane");
+  tag(".wall > .wm", "vs", 45, 4); tag(".stats > .st", "", 110);
+  tag(".story > div", "", 160); tag(".spot > .sp", "", 140); 
+  tag(".plan > .ph", "", 150); tag(".team > .tm", "", 120); tag(".oc");
+  tag(".steps > .sx", "", 90, 3);
+  tag(".ct-why > li", "", 120); tag(".ct .bk", "vr");
+  const cnt = [...document.querySelectorAll(".st .n, .sp .n, #bigN")];
+  const watch = [...document.querySelectorAll(".rv, .ml, .plan, .oc")];
+  const fire = (el) => { el.classList.add("on"); cnt.filter((c) => el.contains(c)).forEach((c) => count(c, 250, 1600)); };
+  if (!("IntersectionObserver" in window)) { watch.forEach(fire); booted = true; return; }
+  const ro = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { fire(en.target); ro.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+  watch.forEach((el) => ro.observe(el));
+  heroCounters();
+  booted = true;
+}
+motion();
+/* flèches entre les modules de la plateforme : tracées à chaque arrivée sur la slide */
+function flow() {
+  const board = document.querySelector(".board"); if (!board) return;
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "flow"); svg.setAttribute("aria-hidden", "true"); board.append(svg);
+  const q = (s) => board.querySelector(s);
+  const box = (el) => { let x = 0, y = 0, e = el; while (e && e !== board) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { l: x, t: y, r: x + el.offsetWidth, b: y + el.offsetHeight, cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2 }; };
+  const draw = () => {
+    svg.innerHTML = "";
+    const A = box(q(".agentic")), I = box(q(".ing")), P = box(q(".prof")), K = box(q(".lk")), E = box(q(".eng")), M = box(q(".mid"));
+    const wide = I.r < M.l, segs = [], pad = 7;
+    const H = (a, b, y, two) => segs.push([a.r + pad, y, b.l - pad, y, two]);
+    const V = (a, b, x, two) => segs.push([x, a.b + pad, x, b.t - pad, two]);
+    if (wide) { V(A, P, P.cx, 1); V(A, E, E.cx, 1); H(I, P, P.cy); H(I, K, K.cy); H(P, E, P.cy, 1); H(K, E, K.cy); }
+    else { V(I, P, P.cx); V(K, E, E.cx, 1); }
+    const mk = (cls, d) => { const e = document.createElementNS(NS, "path"); e.setAttribute("class", cls); e.setAttribute("d", d); return e; };
+    const head = (x, y, ux, uy) => { const bx = x - ux * 9, by = y - uy * 9; return `M${x} ${y}L${bx - uy * 5.5} ${by + ux * 5.5}L${bx + uy * 5.5} ${by - ux * 5.5}Z`; };
+    segs.forEach(([x1, y1, x2, y2, two], i) => {
+      const len = Math.hypot(x2 - x1, y2 - y1); if (len < 14) return;
+      const d = (wide ? (i < 2 ? 0 : 1) : i) * 260 + (i % 4) * 90, ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      const sx = two ? x1 + ux * 9 : x1, sy = two ? y1 + uy * 9 : y1, ex = x2 - ux * 9, ey = y2 - uy * 9, line = `M${sx} ${sy}L${ex} ${ey}`;
+      const g = document.createElementNS(NS, "g"); g.style.setProperty("--d", d + "ms");
+      const l = mk("l", line); l.style.setProperty("--len", Math.hypot(ex - sx, ey - sy));
+      g.append(l, mk("h", head(x2, y2, ux, uy)));
+      if (two) g.append(mk("h", head(x1, y1, -ux, -uy)));
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("class", "dot"); c.setAttribute("r", "2.6");
+        const m = document.createElementNS(NS, "animateMotion"); m.setAttribute("dur", ((1.6 + len / 120) * (two ? 2 : 1)).toFixed(2) + "s"); m.setAttribute("repeatCount", "indefinite"); m.setAttribute("begin", (d / 1000 + 1).toFixed(2) + "s"); m.setAttribute("path", line);
+        if (two) { m.setAttribute("keyPoints", "0;1;0"); m.setAttribute("keyTimes", "0;0.5;1"); m.setAttribute("calcMode", "linear"); }
+        c.append(m); g.append(c);
+      }
+      svg.append(g);
+    });
+  };
+  draw();
+  let tm; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(() => { const on = svg.classList.contains("on"); draw(); if (on) svg.classList.add("on"); }, 150); });
+  if (document.fonts) document.fonts.ready.then(() => { const on = svg.classList.contains("on"); draw(); if (on) svg.classList.add("on"); });
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { svg.classList.add("on"); return; }
+  new IntersectionObserver((es) => es.forEach((en) => {
+    if (en.isIntersecting) { clearTimeout(svg._t); svg._t = setTimeout(() => { draw(); svg.getBoundingClientRect(); requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add("on"))); }, 650); }
+    else { clearTimeout(svg._t); svg.classList.remove("on"); }
+  }), { threshold: 0.35 }).observe(board);
+}
+flow();
+/* agenda actif */
+const links = [...document.querySelectorAll(".agenda a")];
+const io = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) { const c = en.target.dataset.ch; links.forEach((a) => a.classList.toggle("on", a.dataset.s === c)); const on = links.find((a) => a.dataset.s === c); if (on && on.scrollIntoView) { const ag = $("agenda"); ag.scrollTo({ left: on.offsetLeft - 16, behavior: "smooth" }); } } }); }, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("[data-ch]").forEach((s) => io.observe(s));
+links[0].classList.add("on");
+/* en bas de page, la dernière section est active même si elle ne peut pas monter jusqu'au milieu de l'écran */
+addEventListener("scroll", () => { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) links.forEach((a) => a.classList.toggle("on", a.dataset.s === "contact")); }, { passive: true });
+</script>
+
+</body></html>
